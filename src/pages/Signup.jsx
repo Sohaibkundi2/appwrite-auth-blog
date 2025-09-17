@@ -1,4 +1,3 @@
-// src/pages/Signup.jsx
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import Input from "../components/Input"
@@ -17,7 +16,7 @@ export default function Signup() {
     .setProject(import.meta.env.VITE_APPWRITE_PROJECT_ID); // Your project ID
 
   const account = new Account(client);
-  
+
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
@@ -30,7 +29,37 @@ export default function Signup() {
     }
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters")
+      setError("Password must be at least 8 characters.")
+      return
+    }
+
+    // Check for at least one uppercase letter
+    if (!/[A-Z]/.test(password)) {
+      setError("Password must contain at least one uppercase letter.")
+      return
+    }
+
+    // Check for at least one lowercase letter
+    if (!/[a-z]/.test(password)) {
+      setError("Password must contain at least one lowercase letter.")
+      return
+    }
+
+    // Check for at least one number
+    if (!/[0-9]/.test(password)) {
+      setError("Password must contain at least one number.")
+      return
+    }
+
+    // Check for at least one special character (e.g., !@#$%^&*)
+    if (!/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(password)) {
+      setError("Password must contain at least one special character.")
+      return
+    }
+
+    // Check for no spaces
+    if (/\s/.test(password)) {
+      setError("Password cannot contain spaces.")
       return
     }
 
